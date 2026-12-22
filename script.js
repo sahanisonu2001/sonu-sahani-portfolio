@@ -1,20 +1,94 @@
-const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>[...root.querySelectorAll(s)];
-// Scroll reveal, counters and progress
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');if(e.target.matches('.stat-card'))countUp(e.target);observer.unobserve(e.target)}}),{threshold:.14});$$('.reveal,.stat-card').forEach(el=>observer.observe(el));
-function countUp(card){const el=$('strong',card);if(!el||el.dataset.done)return;el.dataset.done='1';const end=+el.dataset.count,suffix=el.dataset.suffix||'';let start=0;const step=()=>{start=Math.min(end,start+Math.max(1,Math.ceil(end/35)));el.textContent=start+suffix;if(start<end)requestAnimationFrame(step)};step()}
-const progress=$('#progress'),nav=$('.nav');addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(scrollY/max*100)+'%';nav.classList.toggle('scrolled',scrollY>30)});
-// Custom cursor and magnetic hover
-const dot=$('#cursorDot'),ring=$('#cursorRing');let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;if(matchMedia('(pointer:fine)').matches){addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+'px';dot.style.top=my+'px'});(function follow(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(follow)})();$$('a,button,.skill-icon,.equipment-list span').forEach(el=>{el.addEventListener('mouseenter',()=>ring.classList.add('hover'));el.addEventListener('mouseleave',()=>ring.classList.remove('hover'))})}
-$$('.magnetic').forEach(el=>{el.addEventListener('mousemove',e=>{const r=el.getBoundingClientRect();el.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.12}px,${(e.clientY-r.top-r.height/2)*.18}px)`});el.addEventListener('mouseleave',()=>el.style.transform='')});
-// Interactive skill switcher
-const skillData={quality:{num:'01 / 04',note:'Measurement, validation and defect prevention with precision inspection systems.',items:[['◉','CT SCANNING'],['⌖','CMM'],['◫','IMAGE ANALYSIS'],['⌗','CONTOUR MEASUREMENT'],['◎','MICROSCOPE'],['↗','TENSILE TESTING']]},production:{num:'02 / 04',note:'Practical improvement methods that strengthen flow, yield, safety and operational discipline.',items:[['⚙','PROCESS IMPROVEMENT'],['✳','KAIZEN'],['▦','5S'],['↗','YIELD MONITORING'],['⌁','ROOT CAUSE'],['◇','PROCESS VALIDATION']]},data:{num:'03 / 04',note:'Using production data and clear visualisation to reveal trends and support decisions.',items:[['▥','POWER BI'],['▤','MS EXCEL'],['⌁','EXCEL QUERY'],['▦','KPI DASHBOARDS'],['↗','TREND ANALYSIS'],['◫','POWERPOINT']]},systems:{num:'04 / 04',note:'Building consistent quality systems with cross-functional documentation and compliance.',items:[['✓','ISO 14001'],['✓','ISO 45001'],['▤','PFMEA'],['▤','CONTROL PLANS'],['⌘','PROCESS FLOW'],['◈','HIRA / IMS']]}};
-function renderSkills(key){const d=skillData[key];$('#skillIcons').innerHTML=d.items.map(([icon,name])=>`<div class="skill-icon"><b>${icon}</b><span>${name}</span></div>`).join('');$('#skillNote').textContent=d.note;$('.panel-number').textContent=d.num;$$('.skill-tab').forEach(b=>b.classList.toggle('active',b.dataset.skill===key))}$$('.skill-tab').forEach(b=>b.addEventListener('click',()=>renderSkills(b.dataset.skill)));renderSkills('quality');
-// Project case-study modals
-const projects={dashboard:{kicker:'PROJECT 01 / DATA ANALYTICS',title:'KPI, Measurement Value Trend & Cost Dashboard',body:'Streamlined production data models and created interactive dashboards to analyse current and historical production performance. The dashboard helps surface trends, abnormalities and key performance indicators for faster, data-informed decisions.',outcome:'FOCUS: KPI visibility · Measurement trends · Abnormality identification · Continuous improvement.'},conveyor:{kicker:'PROJECT 02 / PROCESS IMPROVEMENT',title:'Machine & Conveyor Error Downtime Reduction',body:'A material shift on the conveyor could trigger a minor sensor and stop the conveyor, which then caused a machine interlock error. The observed two-minute gap between the conveyor and machine errors created an opportunity to resolve the conveyor issue before the machine error occurred.',outcome:'SOLUTION LOGIC: Detect and resolve the conveyor issue within the available two-minute window to prevent the downstream machine interlock.'},jig:{kicker:'PROJECT 03 / SAFETY DESIGN',title:'Short Circuit Prevention Sliding Jig',body:'The inspection tray held 30 cells arranged in three columns. During microscope inspection, a cell was picked and returned by hand, creating a risk of accidental contact between cells. A sliding cover concept exposes only the row being inspected while keeping the other rows covered.',outcome:'DESIGN INTENT: Isolate the inspection area, reduce accidental cell contact and improve short-circuit prevention.'}};
-const modal=$('#projectModal');$$('.project-card').forEach(card=>card.addEventListener('click',()=>{const d=projects[card.dataset.project];$('#modalKicker').textContent=d.kicker;$('#modalTitle').textContent=d.title;$('#modalBody').textContent=d.body;$('#modalOutcome').textContent=d.outcome;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}));function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}$$('[data-close]').forEach(b=>b.addEventListener('click',closeModal));addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
-// Mobile nav
-$('#menu').addEventListener('click',()=>$('#navLinks').classList.toggle('open'));$$('#navLinks a').forEach(a=>a.addEventListener('click',()=>$('#navLinks').classList.remove('open')));
-// Subtle pointer tilt on cards
-$$('.tilt').forEach(card=>{card.addEventListener('mousemove',e=>{if(innerWidth<700)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(900px) rotateY(${x*5}deg) rotateX(${-y*5}deg) translateY(-4px)`});card.addEventListener('mouseleave',()=>card.style.transform='')});
-// Lightweight ambient particles
-const canvas=$('#particles'),ctx=canvas.getContext('2d');let points=[];function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);points=Array.from({length:Math.min(65,Math.floor(innerWidth/20))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.5+.4,v:Math.random()*.22+.06}))}resize();addEventListener('resize',resize);function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);points.forEach(p=>{p.y-=p.v;if(p.y<0)p.y=innerHeight;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle='rgba(123,174,255,.55)';ctx.fill()});requestAnimationFrame(draw)}draw();
+(() => {
+  const projectDetails = {
+    dashboard: {
+      kicker: '01 / DATA ANALYTICS · JAN 2025 — FEB 2025',
+      title: 'KPI & Measurement Trend Dashboard',
+      subtitle: 'A data visualization project focused on production performance, measurement trends and cost visibility.',
+      challenge: 'Production and measurement information needs to be reviewed across current and historical records. Finding abnormal patterns and understanding performance trends can be difficult when information is not structured for quick review.',
+      analysis: 'The project focused on organizing production data into streamlined data models and making trend changes and abnormalities easier to identify through visual analysis.',
+      solution: 'Developed streamlined data models and interactive dashboards to analyze current and historical production data, visualize KPI and measurement-value trends, and provide a cost view for review.',
+      impact: 'Created a consolidated visual way to review trends, spot unusual patterns and support data-driven decisions for continuous process improvement. No quantified savings or percentage improvement is claimed.',
+      tags: ['Power BI', 'Data Modeling', 'KPI Monitoring', 'Trend Analysis', 'Cost Dashboard'],
+      note: 'Dashboard graphic is an illustrative portfolio visual; actual source data and confidential production values are not displayed.'
+    },
+    conveyor: {
+      kicker: '02 / DOWNTIME REDUCTION · APR 2024',
+      title: 'Machine & Conveyor Error Reduction',
+      subtitle: 'A process-response concept based on the sequence between conveyor sensor activation and a machine interlock error.',
+      challenge: 'A material shift on the conveyor could trigger the minor sensor, stop the conveyor and subsequently cause a machine interlock error.',
+      analysis: 'The observed sequence included an approximately two-minute gap between the conveyor error and the machine error. This created a short window in which the conveyor issue could be addressed before the downstream machine error occurred.',
+      solution: 'Identify the conveyor error as the first signal and prioritize resolving the material-shift / conveyor issue within the available two-minute window to prevent the machine interlock error.',
+      impact: 'The approach uses early response to the initial conveyor fault to help avoid a subsequent machine error and associated downtime. The resume does not specify a measured downtime reduction, so no numerical result is claimed.',
+      tags: ['Root-Cause Thinking', 'Sensor Monitoring', 'Interlock Prevention', 'Downtime Reduction'],
+      note: 'Process illustration is schematic and not a representation of a specific machine layout.'
+    },
+    jig: {
+      kicker: '03 / SAFETY & FIXTURE CONCEPT · AUG 2022',
+      title: 'Short-Circuit Prevention Sliding Jig',
+      subtitle: 'A sliding cover concept for safer visual inspection of cells arranged in a 30-cell tray.',
+      challenge: 'The tray contains 30 cells arranged in three columns. During inspection, the operator picks each cell, checks it under a microscope for visual defects and returns it to its original position. Handling multiple exposed cells creates a risk of accidental contact.',
+      analysis: 'The inspection method required access to the row being checked while keeping the other rows protected from unintended contact during handling.',
+      solution: 'Designed a sliding jig for the inspection tray. It exposes only the row under inspection while covering the remaining rows, allowing the operator to focus on one row at a time.',
+      impact: 'The design reduces the risk of accidental cell-to-cell contact during inspection, helping prevent short circuits and improve inspection safety. No quantified reduction is claimed.',
+      tags: ['Fixture Design', 'Visual Inspection', 'Risk Prevention', 'Cell Safety', 'Sliding Jig'],
+      note: 'The tray graphic is a simplified concept illustration, not a manufacturing drawing or dimensioned design.'
+    }
+  };
+
+  const menuToggle = document.getElementById('menuToggle');
+  const nav = document.getElementById('mainNav');
+  menuToggle?.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+    menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+  });
+  nav?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    nav.classList.remove('open');
+    menuToggle?.setAttribute('aria-expanded', 'false');
+  }));
+
+  const tabs = document.querySelectorAll('.skill-tab');
+  const panes = document.querySelectorAll('.skill-pane');
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    const key = tab.dataset.skill;
+    tabs.forEach(item => item.classList.toggle('active', item === tab));
+    panes.forEach(pane => pane.classList.toggle('active', pane.dataset.pane === key));
+  }));
+
+  const modal = document.getElementById('projectModal');
+  const closeModal = () => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+  document.querySelectorAll('[data-project]').forEach(card => card.addEventListener('click', () => {
+    const data = projectDetails[card.dataset.project];
+    if (!data) return;
+    document.getElementById('modalKicker').textContent = data.kicker;
+    document.getElementById('modalTitle').textContent = data.title;
+    document.getElementById('modalSubtitle').textContent = data.subtitle;
+    document.getElementById('modalChallenge').textContent = data.challenge;
+    document.getElementById('modalAnalysis').textContent = data.analysis;
+    document.getElementById('modalSolution').textContent = data.solution;
+    document.getElementById('modalImpact').textContent = data.impact;
+    document.getElementById('modalDisclaimer').textContent = data.note;
+    const tags = document.getElementById('modalTags');
+    tags.replaceChildren(...data.tags.map(label => {
+      const span = document.createElement('span'); span.textContent = label; return span;
+    }));
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.querySelector('.modal-close').focus();
+  }));
+  modal?.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
+
+  const revealItems = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    }), { threshold: 0.12 });
+    revealItems.forEach(item => observer.observe(item));
+  } else revealItems.forEach(item => item.classList.add('visible'));
+})();
