@@ -22,3 +22,6 @@ Upload/replace `index.html`, `style.css`, `script.js`, `README.md` and the `asse
 - Google Fonts are loaded from Google Fonts; system fallbacks are included.
 - Animations respect the visitor's reduced-motion accessibility setting.
 - The page includes hover/cursor effects on desktop and touch-friendly behaviour on mobile.
+
+
+Update notes: Experience descriptions now match the latest resume wording. Contact cards provide direct Call, WhatsApp, Gmail and LinkedIn actions. Certificate document links can be added when the Google Drive URL(s) are supplied.
