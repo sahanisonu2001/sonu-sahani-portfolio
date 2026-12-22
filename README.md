@@ -1,20 +1,24 @@
-# Sonu Sahani — Portfolio Website
+# Sonu Sahani — Interactive Portfolio
 
-A responsive, interactive static portfolio built with HTML, CSS and JavaScript.
+A responsive, animated, static portfolio website. No build step, backend, paid service or JavaScript library is required.
 
-## Preview locally
-Open `index.html` in a browser. For the best experience, use a local static server or GitHub Pages.
+## Files
+- `index.html` — page content
+- `style.css` — responsive design, animations and effects
+- `script.js` — scroll reveals, cursor, skill tabs, project modals, counters and particles
+- `assets/` — place your profile photo and resume here (instructions below)
 
-## Publish free with GitHub Pages
-1. Create a public GitHub repository (for example `sonu-sahani-portfolio`).
-2. Upload `index.html`, `style.css`, `script.js`, and the `assets` folder.
-3. In repository Settings → Pages, choose **Deploy from a branch**.
-4. Select `main` and `/ (root)`, then Save.
-5. GitHub will provide your public website URL.
+## Add your existing photo and resume
+To preserve your original personal assets, copy these files from your previous portfolio ZIP into this new ZIP's `assets` folder:
+- `profile.webp`
+- `Sonu_Sahani_Resume.pdf`
 
-## Personalize before publishing
-- Your professional photo is included as `assets/profile.webp` and displayed in the circular hero frame.
-- Add your latest resume PDF as `assets/Sonu_Sahani_Resume.pdf` so the resume button works.
-- Check phone, email and LinkedIn details before publishing.
+The current build uses a designed initials avatar until `profile.webp` is added. The resume file can be linked from the site after adding it; no fake or placeholder resume is included.
 
-No paid libraries, hosting, or backend are required. Google Fonts are loaded online; the site still works with fallback fonts if unavailable.
+## Publish on GitHub Pages
+Upload/replace `index.html`, `style.css`, `script.js`, `README.md` and the `assets` folder in the root of your existing public repository. Keep GitHub Pages set to `main` / `(root)`.
+
+## Notes
+- Google Fonts are loaded from Google Fonts; system fallbacks are included.
+- Animations respect the visitor's reduced-motion accessibility setting.
+- The page includes hover/cursor effects on desktop and touch-friendly behaviour on mobile.
