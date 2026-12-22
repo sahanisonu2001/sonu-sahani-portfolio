@@ -47,3 +47,25 @@ function closeModal(){modal.classList.remove('open');modal.setAttribute('aria-hi
 document.querySelectorAll('[data-close]').forEach(el=>el.addEventListener('click',closeModal));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 const toggle=document.getElementById('menuToggle'),nav=document.getElementById('nav');toggle.addEventListener('click',()=>{const open=nav.classList.toggle('open');toggle.setAttribute('aria-expanded',String(open))});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle.setAttribute('aria-expanded','false')}));
 const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Interactive software and equipment toolbox
+const toolInfo={
+ powerbi:{name:'Power BI',text:'Used for production and quality data analysis, KPI monitoring, trend visualisation and interactive dashboards.'},
+ excel:{name:'Microsoft Excel',text:'Used for data analysis, reporting, production and quality tracking, and reviewing Plan vs. Actual performance.'},
+ powerpoint:{name:'Microsoft PowerPoint',text:'Used to prepare structured presentations and communicate findings, project updates and improvement work.'},
+ solidworks:{name:'SolidWorks',text:'Basic exposure to 3D CAD software, as listed in my resume.'},
+ ct:{name:'CT Scanner',text:'Hands-on equipment exposure in lithium-ion cell manufacturing quality processes.'},
+ cmm:{name:'CMM',text:'Hands-on exposure to coordinate measuring equipment as part of measurement and testing activities.'}
+};
+const toolDetail=document.getElementById('toolDetail');
+document.querySelectorAll('.tool-card').forEach(card=>card.addEventListener('click',()=>{
+ document.querySelectorAll('.tool-card').forEach(item=>item.classList.remove('active'));
+ card.classList.add('active');
+ const item=toolInfo[card.dataset.tool];
+ toolDetail.innerHTML=`<strong>${item.name}</strong> <span>— ${item.text}</span>`;
+ toolDetail.classList.remove('detail-pop');void toolDetail.offsetWidth;toolDetail.classList.add('detail-pop');
+}));
+// Reading progress line at the top of the page
+const progress=document.getElementById('scrollProgress');
+function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;progress.style.width=(max>0?(window.scrollY/max)*100:0)+'%'}
+window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();

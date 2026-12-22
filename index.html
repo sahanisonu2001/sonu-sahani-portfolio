@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress"></div>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Sonu Sahani home"><span class="brand-mark">SS</span><span>SONU<span class="brand-dot">.</span></span></a>
@@ -69,6 +70,18 @@
         <button class="skill-tab" data-skill="systems" role="tab" aria-selected="false">Systems</button>
       </div>
       <div class="skills-panel reveal" id="skillsPanel" aria-live="polite"></div>
+      <div class="toolkit reveal">
+        <div class="toolkit-heading"><div><div class="micro-label">DIGITAL TOOLKIT</div><h3>Tools behind the work.</h3><p>Select a tool to see how I use it.</p></div><span class="toolkit-note">INTERACTIVE TOOLBOX ↘</span></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-tool="powerbi"><span class="tool-logo brand-logo"><img src="https://cdn.simpleicons.org/powerbi/F2C811" alt="Power BI icon"></span><b>Power BI</b><small>Data visualisation</small></button>
+          <button class="tool-card" data-tool="excel"><span class="tool-logo brand-logo"><img src="https://cdn.simpleicons.org/microsoftexcel/217346" alt="Microsoft Excel icon"></span><b>Microsoft Excel</b><small>Data analysis</small></button>
+          <button class="tool-card" data-tool="powerpoint"><span class="tool-logo brand-logo"><img src="https://cdn.simpleicons.org/microsoftpowerpoint/B7472A" alt="Microsoft PowerPoint icon"></span><b>PowerPoint</b><small>Presentations</small></button>
+          <button class="tool-card" data-tool="solidworks"><span class="tool-logo brand-logo"><img src="https://cdn.simpleicons.org/solidworks/FF0000" alt="SolidWorks icon"></span><b>SolidWorks</b><small>Basic exposure</small></button>
+          <button class="tool-card" data-tool="ct"><span class="tool-logo equipment-logo">◉</span><b>CT Scanner</b><small>Cell inspection</small></button>
+          <button class="tool-card" data-tool="cmm"><span class="tool-logo equipment-logo">⌖</span><b>CMM</b><small>Measurement</small></button>
+        </div>
+        <div class="tool-detail" id="toolDetail" aria-live="polite"><span class="detail-prompt">↖ Choose any tool above to explore its role in my work.</span></div>
+      </div>
       <div class="equipment-block reveal"><div><div class="micro-label">HANDS-ON EQUIPMENT</div><h3>Measurement & testing</h3><p>Practical exposure to inspection, measurement and testing instruments used in manufacturing quality.</p></div><div class="equipment-list"><span>CT Scanner</span><span>CMM</span><span>Contour Measuring Instrument</span><span>Image Analyser</span><span>VR 3D Analyser</span><span>VR LM Series</span><span>Measuring Microscope</span><span>Thickness Inspector</span><span>Tensile Tester</span></div></div>
     </section>
 
